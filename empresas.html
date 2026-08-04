@@ -372,6 +372,20 @@
                     <div class="col-12">
                       <label
                         class="form-label font-primary-none"
+                        for="f-telefono"
+                        >Teléfono *</label
+                      >
+                      <input
+                        id="f-telefono"
+                        name="telefono"
+                        type="tel"
+                        class="form-control"
+                        required
+                      />
+                    </div>
+                    <div class="col-12">
+                      <label
+                        class="form-label font-primary-none"
                         for="f-empresa"
                         >Empresa *</label
                       >
@@ -1013,7 +1027,7 @@
     <script>
       (function () {
         const SCRIPT_URL =
-          "https://script.google.com/macros/s/AKfycbximvVVnlB-e8OcKUCfbkbAhXxnlvrp01ZCT0Db6O7Kk-x90kLFvHUHGs8-yoF7roETlA/exec";
+          "https://script.google.com/macros/s/AKfycbwr9x7ioQ8DIaPBjHTedGPgA0oHILciHqlLR0BpMvizdA36tQOHItmpYSrjAQMk-vXSzQ/exec";
 
         const form = document.getElementById("demo-form");
         const btn = document.getElementById("demo-submit-btn");
@@ -1050,6 +1064,10 @@
           params.append(
             "Correo",
             document.getElementById("f-correo").value.trim(),
+          );
+          params.append(
+            "Telefono",
+            document.getElementById("f-telefono").value.trim(),
           );
           params.append(
             "Empresa",
