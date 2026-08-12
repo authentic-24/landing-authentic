@@ -91,6 +91,121 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 });
 
+// Carrusel continuo de Alianzas: muestra 3 y avanza de 1 en 1.
+document.addEventListener('DOMContentLoaded', function() {
+    const carousel = document.querySelector('[data-awards-carousel]');
+    if (!carousel) return;
+
+    const track = carousel.querySelector('.awards-track');
+    const prevBtn = carousel.querySelector('.awards-control-prev');
+    const nextBtn = carousel.querySelector('.awards-control-next');
+    const viewport = carousel.querySelector('.awards-viewport');
+    const originalSlides = Array.from(track.children).map(function(slide) {
+        return slide.cloneNode(true);
+    });
+
+    if (originalSlides.length < 2) return;
+
+    let visibleCount = getVisibleCount();
+    let index = visibleCount;
+    let isAnimating = false;
+    let autoTimer = null;
+
+    function getVisibleCount() {
+        if (window.innerWidth <= 768) return 1;
+        if (window.innerWidth <= 1199) return 2;
+        return 3;
+    }
+
+    function buildTrack() {
+        visibleCount = getVisibleCount();
+        const head = originalSlides.slice(-visibleCount).map(function(slide) {
+            return slide.cloneNode(true);
+        });
+        const body = originalSlides.map(function(slide) {
+            return slide.cloneNode(true);
+        });
+        const tail = originalSlides.slice(0, visibleCount).map(function(slide) {
+            return slide.cloneNode(true);
+        });
+
+        track.innerHTML = '';
+        head.concat(body, tail).forEach(function(slide) {
+            track.appendChild(slide);
+        });
+
+        index = visibleCount;
+        applyTransform(true);
+    }
+
+    function applyTransform(noTransition) {
+        const step = 100 / visibleCount;
+        track.style.transition = noTransition ? 'none' : 'transform 0.55s ease';
+        track.style.transform = 'translateX(-' + (index * step) + '%)';
+    }
+
+    function move(step) {
+        if (isAnimating) return;
+        isAnimating = true;
+        index += step;
+        applyTransform(false);
+    }
+
+    function startAuto() {
+        stopAuto();
+        autoTimer = setInterval(function() {
+            move(1);
+        }, 3500);
+    }
+
+    function stopAuto() {
+        if (!autoTimer) return;
+        clearInterval(autoTimer);
+        autoTimer = null;
+    }
+
+    track.addEventListener('transitionend', function() {
+        const total = originalSlides.length;
+
+        if (index >= total + visibleCount) {
+            index -= total;
+            applyTransform(true);
+        } else if (index < visibleCount) {
+            index += total;
+            applyTransform(true);
+        }
+
+        isAnimating = false;
+    });
+
+    prevBtn.addEventListener('click', function() {
+        move(-1);
+    });
+
+    nextBtn.addEventListener('click', function() {
+        move(1);
+    });
+
+    carousel.addEventListener('mouseenter', stopAuto);
+    carousel.addEventListener('mouseleave', startAuto);
+    carousel.addEventListener('focusin', stopAuto);
+    carousel.addEventListener('focusout', startAuto);
+
+    let resizeTimer;
+    window.addEventListener('resize', function() {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(function() {
+            const nextVisibleCount = getVisibleCount();
+            if (nextVisibleCount !== visibleCount) {
+                buildTrack();
+            }
+        }, 150);
+    });
+
+    buildTrack();
+    startAuto();
+});
+
 // Función para animar números/estadísticas
 function animateNumber(element) {
     const text = element.textContent;

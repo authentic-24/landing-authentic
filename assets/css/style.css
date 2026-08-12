@@ -139,6 +139,14 @@ body {
     padding-right: 20px;
 }
 
+/* Igualar tamaño de texto en la sección Quienes Somos */
+#quienes .col-lg-6 > .col-12 p.font-primary-none,
+#quienes .col-lg-6 .row .col-12 h5.font-primary-none,
+#quienes .col-lg-6 .row .col-12 p.font-primary-none {
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
 /* Footer Minimal Styles */
 .footer-minimal {
     background-color: #fafafa;
@@ -281,6 +289,87 @@ body {
 
 .bg-empresa {
     background: linear-gradient(180deg,#e0e0e0, #25236C );
+}
+
+/* Alianzas y Galardones */
+#aliados .awards-carousel {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+#aliados .awards-viewport {
+    overflow: hidden;
+    width: 100%;
+}
+
+#aliados .awards-track {
+    display: flex;
+    will-change: transform;
+}
+
+#aliados .awards-slide {
+    flex: 0 0 33.3333%;
+    padding: 0 0.6rem;
+    box-sizing: border-box;
+}
+
+#aliados .awards-control {
+    width: 42px;
+    height: 42px;
+    border: none;
+    border-radius: 50%;
+    background: #ffffff;
+    color: var(--bs-primary);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.25s ease;
+    z-index: 2;
+}
+
+#aliados .awards-control:hover {
+    background: var(--bs-primary);
+    color: #fff;
+    transform: translateY(-1px);
+}
+
+#aliados .award-card-img {
+    width: 100%;
+    height: 240px;
+    object-fit: contain;
+    object-position: center;
+    background-color: #fff;
+    padding: 0.45rem;
+    box-shadow: 0 1px 6px rgba(0, 0, 0, 0.08);
+}
+
+@media (max-width: 768px) {
+    #aliados .awards-slide {
+        flex: 0 0 100%;
+        padding: 0 0.35rem;
+    }
+
+    #aliados .awards-carousel {
+        gap: 0.25rem;
+    }
+
+    #aliados .awards-control {
+        width: 36px;
+        height: 36px;
+    }
+
+    #aliados .award-card-img {
+        height: 190px;
+    }
+}
+
+@media (min-width: 769px) and (max-width: 1199px) {
+    #aliados .awards-slide {
+        flex: 0 0 50%;
+    }
 }
 
 /* Normalize font sizes across all pages */
