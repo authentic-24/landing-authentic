@@ -100,7 +100,7 @@
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
-<a href="https://wa.me/573183588344?text=Hola%20Anyi,%20quiero%20más%20información"
+<!-- <a href="https://wa.me/573183588344?text=Hola%20Anyi,%20quiero%20más%20información"
    target="_blank"
    class="whatsapp-widget">
 
@@ -113,7 +113,7 @@
         <i class="fab fa-whatsapp"></i>
     </div>
 
-</a>
+</a> -->
 
 <style>
 .whatsapp-widget{
@@ -1102,7 +1102,51 @@
       <noscript>
       <img height="1" width="1" style="display:none;" alt="" src="https://px.ads.linkedin.com/collect/?pid=9276602&fmt=gif" />
       </noscript>
-    
+    <link
+  rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/@n8n/chat/dist/style.css"
+/>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@n8n/chat/dist/style.css" />
+
+<style>
+  :root {
+    /* Color principal del botón en estado normal */
+    --chat--toggle--background: #0066ff;
+
+    /* Color al pasar el cursor por encima (Hover) */
+    --chat--toggle--hover--background: #0052cc; 
+
+    /* Color al hacer clic (Active) */
+    --chat--toggle--active--background: #003d99;
+
+    /* Si también quieres que aplique al color primario general del chat */
+    --chat--color-primary: #0066ff;
+    --chat--color-primary-shade-50: #0052cc;
+    --chat--color-primary-shade-100: #003d99;
+  }
+</style>
+<script type="module">
+  import { createChat } from
+    "https://cdn.jsdelivr.net/npm/@n8n/chat/dist/chat.bundle.es.js";
+
+  createChat({
+    webhookUrl: "https://n8n.authentixia.app/webhook/angie-orientadora-v2",
+    mode: "window",
+    defaultLanguage: "es",
+    initialMessages: [
+      "¡Hola! Soy Angie, orientadora laboral de AuthenticFarma."
+    ],
+    i18n: {
+      es: {
+        title: "Angie",
+        subtitle: "Orientación laboral",
+        inputPlaceholder: "Escribe tu consulta...",
+        getStarted: "Nueva conversación"
+      }
+    }
+  });
+</script>
   </body>
 </html>
 
