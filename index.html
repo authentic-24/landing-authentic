@@ -246,9 +246,9 @@
              <li class="nav-item">
               <a class="nav-link font-primary" href="noticias.html">Noticias</a>
             </li>
-            <li class="nav-item">
+            <!-- <li class="nav-item">
               <a class="nav-link font-primary" href="https://innovapharma.authenticfarma.com/" target="_blank">E-learning</a>
-            </li>
+            </li> -->
             <li class="nav-item">
               <a class="nav-link font-primary" href="https://innovapharma4.authenticfarma.com/" target="_blank">Innovapharma</a>
             </li>
@@ -1126,7 +1126,7 @@
     --chat--color-primary-shade-100: #003d99;
   }
 </style>
-<script type="module">
+<!-- <script type="module">
   import { createChat } from
     "https://cdn.jsdelivr.net/npm/@n8n/chat/dist/chat.bundle.es.js";
 
@@ -1146,6 +1146,21 @@
       }
     }
   });
+</script> -->
+<script>
+  (function(d,t) {
+    var BASE_URL="https://chat.authentixia.app";
+    var g=d.createElement(t),s=d.getElementsByTagName(t)[0];
+    g.src=BASE_URL+"/packs/js/sdk.js";
+    g.async = true;
+    s.parentNode.insertBefore(g,s);
+    g.onload=function(){
+      window.chatwootSDK.run({
+        websiteToken: 'aprMBk8etxzMw96Ac4vthuPP',
+        baseUrl: BASE_URL
+      })
+    }
+  })(document,"script");
 </script>
   </body>
 </html>
